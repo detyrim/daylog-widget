@@ -5,9 +5,9 @@
 **앱을 열지 않고도, 내 숫자를 아이폰 홈 화면에서 본다.**
 
 <p>
-  <img src="https://img.shields.io/badge/iOS-26%2B-000000" alt="iOS 26 이상">
-  <img src="https://img.shields.io/badge/서버-python_3.9%2B-3776AB" alt="서버는 Python 3.9 이상">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/iOS-26%2B-63702f?style=flat-square&labelColor=2e3320" alt="iOS 26 이상">
+  <img src="https://img.shields.io/badge/서버-python_3.9%2B-63702f?style=flat-square&labelColor=2e3320" alt="서버는 Python 3.9 이상">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-63702f?style=flat-square&labelColor=2e3320" alt="MIT"></a>
 </p>
 
 <img src="docs/widget.png" width="860" alt="지어낸 수면, HRV, 심박, 운동 시간과 14일 운동 부하를 보여 주는 작은 위젯과 중간 위젯">
@@ -16,7 +16,7 @@
 
 </div>
 
-> **English summary.** An iOS home screen widget (SwiftUI + WidgetKit) that shows up to four numbers and a 14-day bar chart from a server you run yourself. The bundled Python server (standard library only) returns fictional numbers, or reads the local log made by [daylog-for-garmin](https://github.com/detyrim/daylog-for-garmin). The address and key are stored together in the iOS Keychain, on this device only; redirects are refused so the key never follows one. Missing values stay missing, and values from earlier days are labelled with their date. I am not a developer by training: I set the goals and rules and checked the results; the code was written by an AI coding agent (Claude Code). All numbers in this repo are fictional.
+> **English summary.** An iOS home screen widget (SwiftUI + WidgetKit) that shows up to four numbers and a 14-day bar chart from a server you run yourself. The bundled Python server (standard library only) returns fictional numbers, or reads the local log made by [daylog-for-garmin](https://github.com/detyrim/daylog-for-garmin). The address and key are stored together in the iOS Keychain, on this device only; redirects are refused so the key never follows one. Missing values stay missing, and values from earlier days are labelled with their date. I set the goals and rules and checked the results; the code was written by an AI coding agent (Claude Code). All numbers in this repo are fictional.
 
 ## 바로 해 보기
 
@@ -54,7 +54,7 @@ python3 server/serve.py        # 지어낸 숫자를 주는 서버. 켜 둔 채�
 
 ## 누가 무엇을 했나
 
-나는 개발을 전공하지 않았다. **기획과 규칙, 결과 확인은 내가 했고, 코드는 AI 에이전트(Claude Code)가 썼다.**
+**기획과 규칙, 결과 확인은 내가 했고, 코드는 AI 에이전트(Claude Code)가 썼다.**
 
 ## 어떻게 움직이나
 
@@ -70,7 +70,7 @@ flowchart LR
 
 | 규칙 | 까닭 |
 |---|---|
-| 없는 값은 "—", 부하가 0인 날(쉰 날 포함)은 옅은 밑줄, 모르는 날은 점선 동그라미로 둔다 | 셋은 서로 다른 사실이다 |
+| 없는 값은 "—", 부하가 0인 날(운동 기록이 없는 날 포함)은 옅은 밑줄, 모르는 날은 점선 동그라미로 둔다 | 셋은 서로 다른 사실이다 |
 | 점수나 판단을 넣지 않는다 | 막대 색은 14일 가운데 가장 큰 날에 견준 크기일 뿐이다 |
 | 주소와 열쇠를 한 덩어리로 보관한다 | 열쇠가 다른 주소로 나가지 않게 |
 | 다른 주소로 넘기는 응답은 따라가지 않는다 | 열쇠가 따라가지 않게 |
@@ -113,8 +113,9 @@ python3 server/serve.py --log ../daylog-for-garmin/data/log.jsonl
 }
 ```
 
+- `title`과 `bars`의 `label`은 1글자에서 12글자까지다.
 - `tiles`는 1개에서 4개까지다. 작은 위젯에는 앞의 두 개만 나온다. 이름과 값은 8글자까지다. 값이 있으면 `day`도 꼭 넣고, 값이 없으면 `null`을 넣는다.
-- `values`는 오래된 날부터 꼭 14개다. 0은 부하가 0인 날(쉰 날 포함), `null`은 모르는 날이다.
+- `values`는 오래된 날부터 꼭 14개다. 값은 0 이상 100만 미만이다. 0은 부하가 0인 날(운동 기록이 없는 날 포함), `null`은 모르는 날이다.
 - 지어낸 숫자라면 `"sample": true`를 넣는다. 화면에 "예시"라고 적힌다. 진짜 숫자를 넣을 때는 이 줄을 뺀다.
 - 모양이 다르면 그리지 않고 "연결 안 됨"으로 둔다.
 
@@ -134,6 +135,17 @@ python3 server/serve.py --log ../daylog-for-garmin/data/log.jsonl
 - 의료용이 아니다.
 
 내 실제 기록과 서버 주소, 내가 쓰는 앱의 화면은 넣지 않았다. 그림의 숫자는 모두 지어낸 것이다.
+
+## 함께 보기
+
+기록을 모으기만 하지 않고 다시 꺼내 쓰려고 만든 것들이다.
+
+| 저장소 | 하는 일 |
+|---|---|
+| [daylog-for-garmin](https://github.com/detyrim/daylog-for-garmin) | 가민 기록을 공식 통로로 쌓고 한 장으로 본다 |
+| [subway-gps-fix](https://github.com/detyrim/subway-gps-fix) | 지하철 구간의 GPS를 노선대로 잇는다 |
+| [day-map](https://github.com/detyrim/day-map) | 하루 이동을 내 컴퓨터에서 지도로 본다 |
+| [kang-coach](https://github.com/detyrim/kang-coach) | 측정값과 일기를 근거로 답하는 코치(데모) |
 
 ## 라이선스
 
