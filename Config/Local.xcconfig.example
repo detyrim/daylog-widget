@@ -1,0 +1,4 @@
+// 이 파일을 Local.xcconfig로 복사해서 두 줄을 내 것으로 바꾼다.
+// DAYLOG_ID: 세상에 하나뿐인 앱 이름(영문·숫자·점). DAYLOG_TEAM: Xcode 설정의 Accounts에 나오는 팀 번호.
+DAYLOG_ID = com.example.yourname.daylogwidget
+DAYLOG_TEAM = ABCDE12345

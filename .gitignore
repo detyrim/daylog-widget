@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+build/
+xcuserdata/
+*.xcworkspace/
+# 내 팀 번호, 열쇠, 건강 기록은 올리지 않는다
+Config/Local.xcconfig
+/server/data/
+*.jsonl
+*key*.txt

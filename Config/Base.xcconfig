@@ -1,0 +1,4 @@
+// 내 값은 여기 말고 Config/Local.xcconfig에 적는다(올라가지 않는다).
+DAYLOG_ID = com.example.daylogwidget
+DAYLOG_TEAM =
+#include? "Local.xcconfig"
